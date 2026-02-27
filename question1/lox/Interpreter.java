@@ -1,40 +1,17 @@
-//> Evaluating Expressions interpreter-class
 package com.craftinginterpreters.lox;
-//> Statements and State import-list
 
-//> Functions import-array-list
 import java.util.ArrayList;
-//< Functions import-array-list
-//> Resolving and Binding import-hash-map
 import java.util.HashMap;
-//< Resolving and Binding import-hash-map
 import java.util.List;
-//< Statements and State import-list
-//> Resolving and Binding import-map
 import java.util.Map;
-//< Resolving and Binding import-map
 
-/* Evaluating Expressions interpreter-class < Statements and State interpreter
-class Interpreter implements Expr.Visitor<Object> {
-*/
-//> Statements and State interpreter
 class Interpreter implements Expr.Visitor<Object>,
                              Stmt.Visitor<Void> {
-//< Statements and State interpreter
-/* Statements and State environment-field < Functions global-environment
-  private Environment environment = new Environment();
-*/
-//> Functions global-environment
   final Environment globals = new Environment();
   private Environment environment = globals;
-//< Functions global-environment
-//> Resolving and Binding locals-field
-  private final Map<Expr, Integer> locals = new HashMap<>();
-//< Resolving and Binding locals-field
-//> Statements and State environment-field
 
-//< Statements and State environment-field
-//> Functions interpreter-constructor
+  private final Map<Expr, Integer> locals = new HashMap<>();
+
   Interpreter() {
     globals.define("clock", new LoxCallable() {
       @Override
@@ -50,19 +27,7 @@ class Interpreter implements Expr.Visitor<Object>,
       public String toString() { return "<native fn>"; }
     });
   }
-  
-//< Functions interpreter-constructor
-/* Evaluating Expressions interpret < Statements and State interpret
-  void interpret(Expr expression) { // [void]
-    try {
-      Object value = evaluate(expression);
-      System.out.println(stringify(value));
-    } catch (RuntimeError error) {
-      Lox.runtimeError(error);
-    }
-  }
-*/
-//> Statements and State interpret
+
   void interpret(List<Stmt> statements) {
     try {
       for (Stmt statement : statements) {
@@ -72,23 +37,19 @@ class Interpreter implements Expr.Visitor<Object>,
       Lox.runtimeError(error);
     }
   }
-//< Statements and State interpret
-//> evaluate
+
   private Object evaluate(Expr expr) {
     return expr.accept(this);
   }
-//< evaluate
-//> Statements and State execute
+
   private void execute(Stmt stmt) {
     stmt.accept(this);
   }
-//< Statements and State execute
-//> Resolving and Binding resolve
+
   void resolve(Expr expr, int depth) {
     locals.put(expr, depth);
   }
-//< Resolving and Binding resolve
-//> Statements and State execute-block
+
   void executeBlock(List<Stmt> statements,
                     Environment environment) {
     Environment previous = this.environment;
@@ -102,10 +63,9 @@ class Interpreter implements Expr.Visitor<Object>,
       this.environment = previous;
     }
   }
-//< Statements and State execute-block
-//> Statements and State visit-block
-  @Override
-  public Void visitBlockStmt(Stmt.Block stmt) {
+
+  
+public Void visitBlockStmt(Stmt.Block stmt) {
     executeBlock(stmt.statements, new Environment(environment));
     return null;
   }
